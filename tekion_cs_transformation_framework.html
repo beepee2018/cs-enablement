@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekion CS Transformation Framework — BP Learning Solutions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+  :root {
+    --green-dark: #1a5c38; --green-light: #22a455;
+    --body-text: #2c2c2c; --bg-light: #f5f5f5;
+    --white: #ffffff; --border: #d8e8df;
+    --blue: #2d4a7a; --amber: #7a5a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #f0f4f1; color: var(--body-text); padding: 2rem; }
+  .card { background: var(--white); max-width: 900px; margin: 0 auto; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 24px rgba(26,92,56,0.10); }
+  .header { background: var(--green-dark); padding: 1.8rem 2.5rem 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; }
+  .bpls-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; color: #7ec89a; text-transform: uppercase; margin-bottom: 5px; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); line-height: 1.3; }
+  .header-sub { font-size: 0.75rem; color: #99ccaa; margin-top: 3px; }
+  .tagline { font-family: 'Playfair Display', serif; font-size: 0.75rem; font-style: italic; color: #7ec89a; }
+  .body { padding: 1.8rem 2.5rem 2.2rem; }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-light); margin-bottom: 10px; margin-top: 1.8rem; }
+  .section-label:first-child { margin-top: 0; }
+  .timeline-wrap { margin-bottom: 1.6rem; }
+  .axis { display: grid; grid-template-columns: repeat(12, 1fr); margin-bottom: 5px; }
+  .axis-tick { font-size: 9px; color: #bbb; text-align: center; }
+  .phases { display: flex; flex-direction: column; gap: 7px; }
+  .phase { border-radius: 5px; display: flex; align-items: center; padding: 0 1rem; height: 46px; cursor: default; transition: filter 0.15s; }
+  .phase:hover { filter: brightness(0.95); }
+  .ph1 { background: var(--green-dark); width: 25%; }
+  .ph2 { background: var(--blue); width: 41.7%; margin-left: 25%; }
+  .ph3 { background: var(--amber); width: 58.3%; margin-left: 41.7%; }
+  .phase-name { font-weight: 600; font-size: 0.78rem; color: var(--white); white-space: nowrap; }
+  .phase-weeks { font-size: 0.68rem; color: rgba(255,255,255,0.65); margin-left: auto; padding-left: 8px; white-space: nowrap; }
+  .overlap-note { font-size: 0.68rem; color: #999; text-align: center; font-style: italic; border-top: 1px dashed #ddd; padding-top: 7px; margin-top: 5px; }
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.8rem; }
+  .role-card { border-radius: 6px; padding: 13px 14px 11px; border: 1px solid var(--border); background: var(--bg-light); }
+  .role-card.cvm { border-top: 3px solid var(--green-dark); }
+  .role-card.cva { border-top: 3px solid var(--blue); }
+  .role-card.vvt { border-top: 3px solid var(--amber); }
+  .role-from { font-size: 0.67rem; color: #999; margin-bottom: 2px; }
+  .role-arrow { font-size: 0.67rem; color: var(--green-light); font-weight: 600; margin: 3px 0; display: block; }
+  .role-to { font-size: 0.8rem; font-weight: 600; color: var(--body-text); }
+  .sequence { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 1.8rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seq-item { padding: 13px 12px 11px; border-right: 1px solid var(--border); background: var(--white); transition: background 0.15s; cursor: default; }
+  .seq-item:last-child { border-right: none; }
+  .seq-item:hover { background: var(--bg-light); }
+  .seq-num { width: 20px; height: 20px; border-radius: 50%; background: var(--green-dark); color: white; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-bottom: 7px; }
+  .seq-title { font-size: 0.76rem; font-weight: 600; color: var(--body-text); margin-bottom: 2px; }
+  .seq-sub { font-size: 0.66rem; color: #888; line-height: 1.4; }
+  .deliverables { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill { padding: 5px 13px; border-radius: 20px; font-size: 0.71rem; font-weight: 500; border: 1px solid; cursor: pointer; transition: all 0.15s; position: relative; }
+  .pill-green { background: #eaf5ef; border-color: #b0d9be; color: var(--green-dark); }
+  .pill-green:hover { background: #d0ecdb; border-color: var(--green-dark); }
+  .pill-blue { background: #edf0f8; border-color: #b8c4df; color: var(--blue); }
+  .pill-blue:hover { background: #d8dff0; border-color: var(--blue); }
+  .pill-amber { background: #fdf4e7; border-color: #e2d0a0; color: var(--amber); }
+  .pill-amber:hover { background: #f5e5c0; border-color: var(--amber); }
+  .pill .tip { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--body-text); color: white; font-size: 0.64rem; line-height: 1.4; padding: 6px 10px; border-radius: 4px; z-index: 10; pointer-events: none; width: 200px; text-align: center; }
+  .pill .tip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--body-text); }
+  .pill:hover .tip { display: block; }
+  .footer { border-top: 1px solid var(--border); padding: 0.9rem 2.5rem; display: flex; justify-content: space-between; align-items: center; background: var(--bg-light); }
+  .footer-left { font-size: 0.68rem; color: #999; }
+  .footer-right { font-size: 0.68rem; color: #bbb; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="bpls-label">BP Learning Solutions</div>
+      <h1>Tekion CS Transformation Framework</h1>
+      <div class="header-sub">90-Day Enablement Roadmap</div>
+    </div>
+    <div><div class="tagline">Strategy. Learning. Results.</div></div>
+  </div>
+
+  <div class="body">
+
+    <div class="section-label">Engagement Phases</div>
+    <div class="timeline-wrap">
+      <div class="axis">
+        <div class="axis-tick" style="grid-column:1;text-align:left">Wk 1</div>
+        <div class="axis-tick" style="grid-column:3">Wk 3</div>
+        <div class="axis-tick" style="grid-column:5">Wk 5</div>
+        <div class="axis-tick" style="grid-column:7">Wk 7</div>
+        <div class="axis-tick" style="grid-column:9">Wk 9</div>
+        <div class="axis-tick" style="grid-column:11">Wk 11</div>
+        <div class="axis-tick" style="grid-column:12;text-align:right">Wk 12</div>
+      </div>
+      <div class="phases">
+        <div class="phase ph1">
+          <span class="phase-name">Phase 1: Leadership Alignment</span>
+          <span class="phase-weeks">Wks 1–3</span>
+        </div>
+        <div class="phase ph2">
+          <span class="phase-name">Phase 2: Global Enablement Rollout</span>
+          <span class="phase-weeks">Wks 4–8</span>
+        </div>
+        <div class="phase ph3">
+          <span class="phase-name">Phase 3: Operational Activation</span>
+          <span class="phase-weeks">Wks 6–12</span>
+        </div>
+      </div>
+      <div class="overlap-note">Phases overlap by design — early proof points emerge before Phase 3 formally begins</div>
+    </div>
+
+    <div class="section-label">Role Transformation</div>
+    <div class="role-grid">
+      <div class="role-card cvm">
+        <div class="role-from">Customer Success Manager</div>
+        <span class="role-arrow">&#8594; becomes</span>
+        <div class="role-to">Customer Value Manager</div>
+      </div>
+      <div class="role-card cva">
+        <div class="role-from">Product Adoption Manager</div>
+        <span class="role-arrow">&#8594; becomes</span>
+        <div class="role-to">Customer Value Architect</div>
+      </div>
+      <div class="role-card vvt">
+        <div class="role-from">Virtual Success Team</div>
+        <span class="role-arrow">&#8594; becomes</span>
+        <div class="role-to">Virtual Value Team</div>
+      </div>
+    </div>
+
+    <div class="section-label">Transformation Sequence</div>
+    <div class="sequence">
+      <div class="seq-item">
+        <div class="seq-num">1</div>
+        <div class="seq-title">Leadership Input</div>
+        <div class="seq-sub">Alignment and conviction</div>
+      </div>
+      <div class="seq-item">
+        <div class="seq-num">2</div>
+        <div class="seq-title">Common Language</div>
+        <div class="seq-sub">Lexicon and role identity</div>
+      </div>
+      <div class="seq-item">
+        <div class="seq-num">3</div>
+        <div class="seq-title">Common Process</div>
+        <div class="seq-sub">Playbooks and cadence</div>
+      </div>
+      <div class="seq-item">
+        <div class="seq-num">4</div>
+        <div class="seq-title">Skills + Incentives</div>
+        <div class="seq-sub">Capability and accountability</div>
+      </div>
+    </div>
+
+    <div class="section-label">Key Deliverables <span style="font-size:9px;color:#aaa;font-weight:400;letter-spacing:0;text-transform:none;margin-left:6px">hover to preview &nbsp;·&nbsp; click to explore</span></div>
+    <div class="deliverables">
+      <span class="pill pill-green" onclick="sendPrompt('Tell me more about the Dealer Maturity Model for Tekion')">Dealer Maturity Model<span class="tip">Tier definitions and benchmarks that anchor every CVM and CVA engagement</span></span>
+      <span class="pill pill-green" onclick="sendPrompt('What should the Manager Enablement Toolkit include for Tekion?')">Manager Enablement Toolkit<span class="tip">Coaching framework and conversation guides for CS leaders to carry the transformation forward</span></span>
+      <span class="pill pill-green" onclick="sendPrompt('What should be in the CVM Playbook for Tekion?')">CVM Playbook<span class="tip">Role identity, customer journey, Value Review cadence, forecast and renewal motion</span></span>
+      <span class="pill pill-blue" onclick="sendPrompt('What should be in the CVA Playbook for Tekion?')">CVA Playbook<span class="tip">Adoption framework, maturity-based engagement model, and CVM collaboration</span></span>
+      <span class="pill pill-blue" onclick="sendPrompt('What should the Value Review template include for Tekion CVMs?')">Value Review Template<span class="tip">Replaces the QBR — surfaces value delivered, maturity progress, and mutual commitments</span></span>
+      <span class="pill pill-blue" onclick="sendPrompt('What should the Tekion global enablement event series cover?')">Global Enablement Series<span class="tip">Role-specific virtual sessions for CVM, CVA, and Virtual Value Team across US, Canada, and India</span></span>
+      <span class="pill pill-amber" onclick="sendPrompt('How should the Tekion CVM team build customer forecast capability?')">Customer Forecast Framework<span class="tip">Equips CVMs to forecast their book of business — a key 90-day proof point</span></span>
+      <span class="pill pill-amber" onclick="sendPrompt('What benchmarks and metrics should anchor the Tekion CS transformation?')">Benchmarks + Metrics Framework<span class="tip">Defines success at each maturity tier and for each new role</span></span>
+      <span class="pill pill-amber" onclick="sendPrompt('What should the 90-day proof point look like for the Tekion CS transformation?')">90-Day Proof Point<span class="tip">CVM forecast capability operational and Value Review cadence live by Week 12</span></span>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">BP Learning Solutions &nbsp;|&nbsp; bp-learningsolutions.com &nbsp;|&nbsp; Confidential — prepared for Tekion Corp.</div>
+    <div class="footer-right">Brett J. Powell, Founder and Principal</div>
+  </div>
+</div>
+</body>
+</html>
